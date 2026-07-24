@@ -4,11 +4,11 @@ using UAssetAPI.UnrealTypes;
 
 namespace Expedition33_ModCreator.Edits.Base;
 
-public abstract class StringTableEditor : BaseAssetEditor
+public abstract class StringTableAsset : BaseAsset
 {
     public FStringTable? StringTable { get; set; }
 
-    public StringTableEditor(string filesPath, string modOutputRoot) : base(filesPath, modOutputRoot)
+    public StringTableAsset(string filesPath, string modOutputRoot) : base(filesPath, modOutputRoot)
     {
         StringTable = (Exports[0] as StringTableExport)?.Table;
     }

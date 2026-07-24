@@ -3,9 +3,9 @@ using System.Diagnostics;
 using UAssetAPI.PropertyTypes.Objects;
 using UAssetAPI.PropertyTypes.Structs;
 
-namespace Expedition33_ModCreator.Edits;
+namespace Expedition33_ModCreator.Edits.Gameplay.LevelData;
 
-public class LevelDataEditor(string filesPath, string modOutputRoot) : DataTableEditor<List<AlterLevelDataInputs>>(filesPath, modOutputRoot)
+public class DT_LevelData(string filesPath, string modOutputRoot) : DataTableAsset<List<AlterLevelDataInputs>>(filesPath, modOutputRoot)
 {
     protected override string AssetPath => "Sandfall\\Content\\Gameplay\\LevelData";
     protected override string AssetName => "DT_LevelData.uasset";
@@ -23,8 +23,8 @@ public class LevelDataEditor(string filesPath, string modOutputRoot) : DataTable
                     List<string> changes = [];
                     foreach (PropertyData levelRowInfo in entry.Value)
                     {
-                        var rowName = levelRowInfo.Name.Value.Value;
-                        if (Helpers.GetRowNameTrimmed(rowName) == nameof(AlterLevelDataInputs.ScalingMinLevel))
+                        var rowName = Helpers.GetRowNameTrimmed(levelRowInfo.Name.Value.Value);
+                        if (rowName == nameof(AlterLevelDataInputs.ScalingMinLevel))
                         {
                             if (levelDataInputs.ScalingMinLevel is int newScalingMin)
                             {
@@ -34,7 +34,7 @@ public class LevelDataEditor(string filesPath, string modOutputRoot) : DataTable
                                 changes.Add($"ScalingMinLevel: {oldValue} -> {newScalingMin}");
                             }
                         }
-                        else if (Helpers.GetRowNameTrimmed(rowName) == nameof(AlterLevelDataInputs.ScalingMaxLevel))
+                        else if (rowName == nameof(AlterLevelDataInputs.ScalingMaxLevel))
                         {
                             if (levelDataInputs.ScalingMaxLevel is int newScalingMax)
                             {
@@ -49,6 +49,36 @@ public class LevelDataEditor(string filesPath, string modOutputRoot) : DataTable
                 }
             }
         }
+    }
+
+    public void ChangeAll(Func<int, int> func, Dictionary<string, AlterLevelDataInputs>? dict = null)
+    {
+        foreach (StructPropertyData entry in DataTable!.Data)
+        {
+            var inputs = dict?.GetValueOrDefault(entry.Name.Value.Value);
+
+            foreach (PropertyData levelRowInfo in entry.Value)
+            {
+                var rowName = Helpers.GetRowNameTrimmed(levelRowInfo.Name.Value.Value);
+                if (rowName == nameof(AlterLevelDataInputs.ScalingMinLevel))
+                {
+                    IntPropertyData scalingMinLevelProp = (IntPropertyData)levelRowInfo;
+                    AlterData(entry.Name.Value.Value, scalingMinLevelProp, scalingMinLevelProp.Value, inputs?.ScalingMinLevel ?? func(scalingMinLevelProp.Value));
+                }
+                else if (rowName == nameof(AlterLevelDataInputs.ScalingMaxLevel))
+                {
+                    IntPropertyData scalingMaxLevelProp = (IntPropertyData)levelRowInfo;
+                    AlterData(entry.Name.Value.Value, scalingMaxLevelProp, scalingMaxLevelProp.Value, inputs?.ScalingMaxLevel ?? func(scalingMaxLevelProp.Value));
+                }
+            }
+        }
+        Console.WriteLine("Finished altering all level data entries.");
+    }
+
+    private static void AlterData(string entry, PropertyData levelRowInfo, int oldValue, int newValue)
+    {
+        ((IntPropertyData)levelRowInfo).Value = newValue;
+        Debug.WriteLine($"Changed {Helpers.GetRowNameTrimmed(levelRowInfo.Name.Value.Value)} for {entry}: {oldValue} -> {newValue}");
     }
 }
 

@@ -1,4 +1,4 @@
-﻿using Expedition33_ModCreator.Edits;
+﻿using Expedition33_ModCreator.Edits.StringTables.UI;
 
 namespace Expedition33_ModCreator.Mods;
 
@@ -20,8 +20,8 @@ public static class MainMenuMod
 
     private static void AlterMainMenuText()
     {
-        MainMenuStringEditor mainMenuStringEditor = new(filesPath, modOutputPath);
-        mainMenuStringEditor.AlterStrings(alterMainMenuStrings);
-        mainMenuStringEditor.SaveChanges();
+        ST_UI_MainMenu mainMenu = new(filesPath, modOutputPath);
+        mainMenu.AlterStrings(alterMainMenuStrings);
+        mainMenu.SaveChanges();
     }
 }

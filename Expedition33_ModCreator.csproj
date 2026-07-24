@@ -9,13 +9,8 @@
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="ZstdSharp.Port" Version="0.8.7" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Reference Include="UAssetAPI">
-      <HintPath>E:\Modding\UAssetAPI\UAssetAPI\bin\Debug\net8.0\UAssetAPI.dll</HintPath>
-    </Reference>
+    <PackageReference Include="UAssetAPI" Version="1.1.0" />
+    <PackageReference Include="ZstdSharp.Port" Version="0.8.8" />
   </ItemGroup>
 
 </Project>

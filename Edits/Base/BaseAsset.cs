@@ -1,25 +1,30 @@
-﻿using UAssetAPI;
+﻿using System.Diagnostics;
+using UAssetAPI;
 using UAssetAPI.ExportTypes;
 using UAssetAPI.UnrealTypes;
 using UAssetAPI.Unversioned;
 
 namespace Expedition33_ModCreator.Edits.Base;
 
-public abstract class BaseAssetEditor
+public abstract class BaseAsset
 {
     public List<Export> Exports { get; set; }
+
+    protected readonly string FilesPath;
+
     protected abstract string AssetPath { get; }
     protected abstract string AssetName { get; }
 
+    protected readonly Usmap _usmap;
     protected readonly UAsset _uAsset;
 
-    private readonly Usmap _usmap;
     private readonly string _modOutputRoot;
 
-    public BaseAssetEditor(string filesPath, string modOutputRoot)
+    public BaseAsset(string filesPath, string modOutputRoot)
     {
+        FilesPath = filesPath;
         _modOutputRoot = modOutputRoot;
-        _usmap = new Usmap("C:\\Users\\jak-a\\AppData\\Local\\UAssetGUI\\Mappings\\ClairObscur5.usmap");
+        _usmap = new Usmap("C:\\Users\\jak-a\\AppData\\Local\\UAssetGUI\\Mappings\\Expedition33Mappings-1.5.6.usmap");
         _uAsset = new UAsset(Path.Combine(filesPath, AssetPath, AssetName), EngineVersion.VER_UE5_4, _usmap);
 
         Exports = _uAsset.Exports;
@@ -37,6 +42,6 @@ public abstract class BaseAssetEditor
 
         string savedFilePath = Path.Combine(fullAssetPath, assetName);
         _uAsset.Write(savedFilePath);
-        //Debug.WriteLine($"Saved new file to {savedFilePath}");
+        Debug.WriteLine($"Saved new file to {savedFilePath}");
     }
 }
